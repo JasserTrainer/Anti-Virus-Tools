@@ -28,16 +28,8 @@
         /// </summary>
         private void InitializeComponent()
         {
-            panel1 = new Panel();
             openFileDialog1 = new OpenFileDialog();
             SuspendLayout();
-            // 
-            // panel1
-            // 
-            panel1.Location = new Point(12, 12);
-            panel1.Name = "panel1";
-            panel1.Size = new Size(776, 426);
-            panel1.TabIndex = 0;
             // 
             // openFileDialog1
             // 
@@ -47,8 +39,7 @@
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Controls.Add(panel1);
+            ClientSize = new Size(1024, 578);
             Name = "Form4";
             Text = "Form4";
             ResumeLayout(false);
@@ -58,5 +49,7 @@
 
         private Panel panel1;
         private OpenFileDialog openFileDialog1;
+        private Button button1;
+        private RichTextBox richTextBox1;
     }
 }

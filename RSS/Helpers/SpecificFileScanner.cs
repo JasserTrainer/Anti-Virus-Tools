@@ -83,15 +83,15 @@ namespace RSS.Helpers
                     {
                         try
                         {
-                            string scanWithApi = await UploadFileAsync(file);
-                            if(scanWithApi != "")
-                                results.Add(scanWithApi);
+                            //string scanWithApi = await UploadFileAsync(file);
+                            //if(scanWithApi != "")
+                            //    results.Add(scanWithApi);
                             string scanWithCMD = await ScanWithCMDProcess(file);
                             if (scanWithCMD != "")
-                                results.Add(scanWithApi);
-                            string Scanlocal = await ScanLocal(file);
-                            if (Scanlocal != "")
-                                results.Add(scanWithApi);
+                                results.Add(scanWithCMD);
+                            //string Scanlocal = await ScanLocal(file);
+                            //if (Scanlocal != "")
+                            //    results.Add(Scanlocal);
                             string scanwithServedr = await ScanWithCalmAvServer(file);
                             if (scanwithServedr != "")
                                 results.Add(scanwithServedr);
@@ -108,7 +108,7 @@ namespace RSS.Helpers
                 }
                 else
                 {
-                    MessageBox.Show($"The Selected Drive is not Clean\n${JsonSerializer.Serialize(results)}");
+                    MessageBox.Show($"The Selected Drive is not Clean\n\n${JsonSerializer.Serialize(results)}");
                 }
 
             }
@@ -117,7 +117,7 @@ namespace RSS.Helpers
                 MessageBox.Show($"Error running ClamAV: {ex.Message}");
             }
         }
-        static async Task<string> UploadFileAsync(string filePath)
+        public static async Task<string> UploadFileAsync(string filePath)
         {
             var apiUrl = "https://www.virustotal.com/api/v3/files";
             var apiKey = "b0c6cf52fc320f95f26966021539687599e076a0b968c76f77e41be30cec33ca";
@@ -150,7 +150,7 @@ namespace RSS.Helpers
             }
         }
 
-        static async Task<string> ScanWithCMDProcess(string file)
+        public static async Task<string> ScanWithCMDProcess(string file)
         {
             // Replace "clamscan" with the actual path to your clamscan executable
             string clamScanPath = @"C:\Program Files\ClamAV\clamscan.exe";
@@ -196,12 +196,12 @@ namespace RSS.Helpers
             else
             {
                 // Error or other exit code
-                return ($"ClamAV process exited with code: {exitCode}");
+                return ""; //($"ClamAV process exited with code: {exitCode}");
             }
 
         }
 
-        static async Task<string> ScanLocal(string file)
+        public static async Task<string> ScanLocal(string file)
         {
             var clam = new ClamClient("127.0.0.1", 3310);
             var scanResult2 = await clam.ScanFileOnServerAsync(file);
@@ -214,7 +214,7 @@ namespace RSS.Helpers
             else return "";
         }
 
-        static async Task<string> ScanWithCalmAvServer(string file)
+        public static async Task<string> ScanWithCalmAvServer(string file)
         {
             var clam = new ClamClient("127.0.0.1", 3310);
             var scanResult = await clam.SendAndScanFileAsync(file);

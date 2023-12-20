@@ -31,7 +31,7 @@ namespace RSS
             Form2 form2 = new Form2();
             string email = textBox1.Text;
             string password = textBox2.Text;
-            var reulst =DbHelper.ExecuteSQLQuery($"Select * from [User] where Email='{email}' and Password='{password}'");
+            var reulst = DbHelper.ExecuteSQLQuery($"Select * from [User] where Email='{email}' and Password='{password}'");
             if (reulst.Rows.Count > 0)
             {
                 Hide();
@@ -43,9 +43,14 @@ namespace RSS
             {
                 MessageBox.Show("Wrong Username and Email", "Warning");
             }
-           
+
         }
         private void textBox1_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox2_TextChanged(object sender, EventArgs e)
         {
 
         }

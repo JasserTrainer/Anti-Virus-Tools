@@ -37,6 +37,7 @@
             button3 = new Button();
             button2 = new Button();
             button1 = new Button();
+            button5 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -46,6 +47,9 @@
             // panel1
             // 
             panel1.BackColor = SystemColors.ButtonHighlight;
+            panel1.BackgroundImage = (Image)resources.GetObject("panel1.BackgroundImage");
+            panel1.BackgroundImageLayout = ImageLayout.Stretch;
+            panel1.Controls.Add(button5);
             panel1.Controls.Add(pictureBox3);
             panel1.Controls.Add(pictureBox2);
             panel1.Controls.Add(pictureBox1);
@@ -53,53 +57,59 @@
             panel1.Controls.Add(button3);
             panel1.Controls.Add(button2);
             panel1.Controls.Add(button1);
-            panel1.Location = new Point(2, 9);
+            panel1.Location = new Point(2, -3);
             panel1.Margin = new Padding(3, 4, 3, 4);
             panel1.Name = "panel1";
-            panel1.Size = new Size(1079, 695);
+            panel1.Size = new Size(1079, 723);
             panel1.TabIndex = 0;
             // 
             // pictureBox3
             // 
-            pictureBox3.BackgroundImage = Properties.Resources._2;
-            pictureBox3.Location = new Point(755, 112);
+            pictureBox3.BackColor = Color.Transparent;
+            pictureBox3.BackgroundImage = Properties.Resources.profile1;
+            pictureBox3.BackgroundImageLayout = ImageLayout.Zoom;
+            pictureBox3.Location = new Point(755, 165);
             pictureBox3.Margin = new Padding(3, 4, 3, 4);
             pictureBox3.Name = "pictureBox3";
-            pictureBox3.Size = new Size(249, 293);
+            pictureBox3.Size = new Size(227, 245);
             pictureBox3.TabIndex = 6;
             pictureBox3.TabStop = false;
             pictureBox3.Click += pictureBox3_Click;
             // 
             // pictureBox2
             // 
-            pictureBox2.BackgroundImage = (Image)resources.GetObject("pictureBox2.BackgroundImage");
-            pictureBox2.Location = new Point(422, 56);
+            pictureBox2.BackColor = Color.Transparent;
+            pictureBox2.BackgroundImage = Properties.Resources.debugging;
+            pictureBox2.BackgroundImageLayout = ImageLayout.Zoom;
+            pictureBox2.Location = new Point(438, 41);
             pictureBox2.Margin = new Padding(3, 4, 3, 4);
             pictureBox2.Name = "pictureBox2";
-            pictureBox2.Size = new Size(245, 281);
+            pictureBox2.Size = new Size(209, 281);
             pictureBox2.TabIndex = 5;
             pictureBox2.TabStop = false;
             pictureBox2.Click += pictureBox2_Click;
             // 
             // pictureBox1
             // 
-            pictureBox1.BackgroundImage = Properties.Resources._1;
-            pictureBox1.Location = new Point(106, 112);
+            pictureBox1.BackColor = Color.Transparent;
+            pictureBox1.BackgroundImage = Properties.Resources.bug;
+            pictureBox1.BackgroundImageLayout = ImageLayout.Zoom;
+            pictureBox1.Location = new Point(81, 165);
             pictureBox1.Margin = new Padding(3, 4, 3, 4);
             pictureBox1.Name = "pictureBox1";
-            pictureBox1.Size = new Size(254, 293);
+            pictureBox1.Size = new Size(227, 245);
             pictureBox1.TabIndex = 4;
             pictureBox1.TabStop = false;
             pictureBox1.Click += pictureBox1_Click;
             // 
             // button4
             // 
-            button4.BackColor = Color.IndianRed;
+            button4.BackColor = Color.DarkRed;
             button4.ForeColor = SystemColors.ButtonHighlight;
-            button4.Location = new Point(439, 488);
+            button4.Location = new Point(934, 669);
             button4.Margin = new Padding(3, 4, 3, 4);
             button4.Name = "button4";
-            button4.Size = new Size(227, 53);
+            button4.Size = new Size(145, 53);
             button4.TabIndex = 3;
             button4.Text = "Exit";
             button4.UseVisualStyleBackColor = false;
@@ -107,9 +117,10 @@
             // 
             // button3
             // 
-            button3.BackColor = Color.Coral;
-            button3.ForeColor = SystemColors.Control;
-            button3.Location = new Point(755, 428);
+            button3.BackColor = Color.RosyBrown;
+            button3.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
+            button3.ForeColor = Color.Transparent;
+            button3.Location = new Point(755, 419);
             button3.Margin = new Padding(3, 4, 3, 4);
             button3.Name = "button3";
             button3.Size = new Size(227, 80);
@@ -120,12 +131,13 @@
             // 
             // button2
             // 
-            button2.BackColor = Color.DarkSeaGreen;
+            button2.BackColor = Color.RosyBrown;
+            button2.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
             button2.ForeColor = SystemColors.ControlLightLight;
-            button2.Location = new Point(439, 379);
+            button2.Location = new Point(438, 331);
             button2.Margin = new Padding(3, 4, 3, 4);
             button2.Name = "button2";
-            button2.Size = new Size(227, 80);
+            button2.Size = new Size(209, 80);
             button2.TabIndex = 1;
             button2.Text = "Device Scan";
             button2.UseVisualStyleBackColor = false;
@@ -133,9 +145,10 @@
             // 
             // button1
             // 
-            button1.BackColor = Color.CornflowerBlue;
+            button1.BackColor = Color.RosyBrown;
+            button1.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
             button1.ForeColor = SystemColors.ControlLightLight;
-            button1.Location = new Point(106, 428);
+            button1.Location = new Point(81, 419);
             button1.Margin = new Padding(3, 4, 3, 4);
             button1.Name = "button1";
             button1.Size = new Size(227, 80);
@@ -144,16 +157,31 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
+            // button5
+            // 
+            button5.BackColor = Color.RosyBrown;
+            button5.Font = new Font("Segoe UI Semibold", 11.25F, FontStyle.Bold, GraphicsUnit.Point);
+            button5.ForeColor = SystemColors.ControlLightLight;
+            button5.Location = new Point(438, 507);
+            button5.Margin = new Padding(3, 4, 3, 4);
+            button5.Name = "button5";
+            button5.Size = new Size(209, 80);
+            button5.TabIndex = 7;
+            button5.Text = "Custom Scan";
+            button5.UseVisualStyleBackColor = false;
+            button5.Click += button5_Click;
+            // 
             // Form2
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1078, 717);
+            ClientSize = new Size(1143, 717);
             Controls.Add(panel1);
             ForeColor = SystemColors.ButtonHighlight;
             Margin = new Padding(3, 4, 3, 4);
             Name = "Form2";
             Text = "Form2";
+            Load += Form2_Load;
             panel1.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)pictureBox3).EndInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).EndInit();
@@ -171,5 +199,6 @@
         private PictureBox pictureBox3;
         private PictureBox pictureBox2;
         private PictureBox pictureBox1;
+        private Button button5;
     }
 }

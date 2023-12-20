@@ -7,6 +7,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.Window;
 
 namespace RSS
 {
@@ -15,11 +16,48 @@ namespace RSS
         public Form4()
         {
             InitializeComponent();
+            richTextBox1 = new RichTextBox();
+
+            // Set properties for the RichTextBox
+            richTextBox1.Dock = DockStyle.Fill;
+            richTextBox1.Multiline = true;
+            richTextBox1.ScrollBars = RichTextBoxScrollBars.Both;
+
+            // Set initial text with alignment and line spacing
+            richTextBox1.AppendText("Welcome to CalmAv, your trusted antivirus solution!\n\n");
+            richTextBox1.SelectionAlignment = HorizontalAlignment.Center;
+            richTextBox1.AppendText("Stay secure, stay calm.\n\n");
+            richTextBox1.SelectionAlignment = HorizontalAlignment.Left;
+            richTextBox1.AppendText("Explore the features and experience peace of mind.");
+
+            // Create a Close button
+            button1 = new Button();
+            button1.Text = "Close";
+            button1.Dock = DockStyle.Bottom;
+            button1.Click += button1_Click;
+
+            // Add the controls to the form
+            Controls.Add(richTextBox1);
+            Controls.Add(button1);
+
+            // Set the form properties
+            Text = "CalmAv - About Us";
+            Size = new System.Drawing.Size(500, 400);
         }
 
         private void label1_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
+        }
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            Hide();
         }
     }
 }
