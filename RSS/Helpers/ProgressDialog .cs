@@ -1,54 +1,71 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+using System.Windows.Forms;
 
-namespace RSS.Helpers
+class ProgressDialog : IDisposable
 {
-    class ProgressDialog : IDisposable
+    private Form form;
+    private Label label;
+    private System.Windows.Forms.Timer timer;
+    private int secondsElapsed;
+
+    public ProgressDialog()
     {
-        private Form form;
-        private Label label;
-
-        public ProgressDialog()
+        form = new Form
         {
-            form = new Form
-            {
-                Size = new System.Drawing.Size(450, 300),
-                FormBorderStyle = FormBorderStyle.FixedDialog,
-                StartPosition = FormStartPosition.CenterScreen,
-                MaximizeBox = true,
-                MinimizeBox = true,
-                ControlBox = true
-            };
+            Size = new System.Drawing.Size(450, 300),
+            FormBorderStyle = FormBorderStyle.FixedDialog,
+            StartPosition = FormStartPosition.CenterScreen,
+            MaximizeBox = true,
+            MinimizeBox = true,
+            ControlBox = true
+        };
 
-            label = new Label
-            {
-                Text = "Scanning...",
-                TextAlign = ContentAlignment.MiddleCenter,
-                Dock = DockStyle.Fill
-            };
-
-            form.Controls.Add(label);
-        }
-
-        public void Show(string message)
+        label = new Label
         {
-            label.Text = message;
-            form.Show();
-            Application.DoEvents();
-        }
+            Text = "Scanning...",
+            TextAlign = ContentAlignment.MiddleCenter,
+            Dock = DockStyle.Fill
+        };
 
-        public void Close()
+        timer = new System.Windows.Forms.Timer
         {
-            form.Close();
-            form.Dispose();
-        }
+            Interval = 1000  // Set the timer interval to 1 second (1000 milliseconds)
+        };
 
-        public void Dispose()
-        {
-            form.Dispose();
-        }
+        timer.Tick += Timer_Tick;
+
+        form.Controls.Add(label);
+    }
+
+    public void Show(string message)
+    {
+        label.Text = message;
+        secondsElapsed = 0;  // Reset the timer
+        timer.Start();  // Start the timer
+        form.Show();
+        Application.DoEvents();
+    }
+
+    private void Timer_Tick(object sender, EventArgs e)
+    {
+        secondsElapsed++;
+        UpdateMessage();
+    }
+
+    private void UpdateMessage()
+    {
+        label.Text = $"Scanning... Elapsed Time: {secondsElapsed} seconds";
+    }
+
+    public void Close()
+    {
+        timer.Stop();  // Stop the timer before closing the form
+        form.Close();
+        form.Dispose();
+    }
+
+    public void Dispose()
+    {
+        form.Dispose();
     }
 }

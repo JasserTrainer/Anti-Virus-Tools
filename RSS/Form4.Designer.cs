@@ -42,6 +42,7 @@
             ClientSize = new Size(1024, 578);
             Name = "Form4";
             Text = "Form4";
+            Load += Form4_Load;
             ResumeLayout(false);
         }
 

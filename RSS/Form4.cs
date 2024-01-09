@@ -22,7 +22,8 @@ namespace RSS
             richTextBox1.Dock = DockStyle.Fill;
             richTextBox1.Multiline = true;
             richTextBox1.ScrollBars = RichTextBoxScrollBars.Both;
-
+            richTextBox1.ReadOnly = true;
+            richTextBox1.Font = new Font("Segoe UI", 10);
             // Set initial text with alignment and line spacing
             richTextBox1.AppendText("Welcome to CalmAv, your trusted antivirus solution!\n\n");
             richTextBox1.SelectionAlignment = HorizontalAlignment.Center;
@@ -34,6 +35,8 @@ namespace RSS
             button1 = new Button();
             button1.Text = "Close";
             button1.Dock = DockStyle.Bottom;
+            //button1.Margin = new Padding(10);
+            button1.Margin = new Padding(25, 0, 25, 25);
             button1.Click += button1_Click;
 
             // Add the controls to the form
@@ -42,7 +45,11 @@ namespace RSS
 
             // Set the form properties
             Text = "CalmAv - About Us";
-            Size = new System.Drawing.Size(500, 400);
+            Size = new System.Drawing.Size(500, 500);
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            StartPosition = FormStartPosition.CenterScreen;
+            Margin = new Padding(10);
+            MaximizeBox = false;
         }
 
         private void label1_Click(object sender, EventArgs e)
@@ -58,6 +65,11 @@ namespace RSS
         private void button1_Click(object sender, EventArgs e)
         {
             Hide();
+        }
+
+        private void Form4_Load(object sender, EventArgs e)
+        {
+
         }
     }
 }
