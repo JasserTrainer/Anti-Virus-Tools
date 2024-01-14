@@ -30,6 +30,7 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form2));
             panel1 = new Panel();
+            button6 = new Button();
             button5 = new Button();
             pictureBox3 = new PictureBox();
             pictureBox2 = new PictureBox();
@@ -38,7 +39,7 @@
             button3 = new Button();
             button2 = new Button();
             button1 = new Button();
-            button6 = new Button();
+            button7 = new Button();
             panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)pictureBox3).BeginInit();
             ((System.ComponentModel.ISupportInitialize)pictureBox2).BeginInit();
@@ -50,6 +51,7 @@
             panel1.BackColor = SystemColors.ButtonHighlight;
             panel1.BackgroundImage = (Image)resources.GetObject("panel1.BackgroundImage");
             panel1.BackgroundImageLayout = ImageLayout.Stretch;
+            panel1.Controls.Add(button7);
             panel1.Controls.Add(button6);
             panel1.Controls.Add(button5);
             panel1.Controls.Add(pictureBox3);
@@ -65,6 +67,19 @@
             panel1.Size = new Size(1144, 723);
             panel1.TabIndex = 0;
             panel1.Paint += panel1_Paint;
+            // 
+            // button6
+            // 
+            button6.BackColor = Color.DarkOrange;
+            button6.ForeColor = SystemColors.ButtonHighlight;
+            button6.Location = new Point(10, 666);
+            button6.Margin = new Padding(3, 4, 3, 4);
+            button6.Name = "button6";
+            button6.Size = new Size(145, 53);
+            button6.TabIndex = 8;
+            button6.Text = "Update";
+            button6.UseVisualStyleBackColor = false;
+            button6.Click += button6_Click;
             // 
             // button5
             // 
@@ -174,18 +189,18 @@
             button1.UseVisualStyleBackColor = false;
             button1.Click += button1_Click;
             // 
-            // button6
+            // button7
             // 
-            button6.BackColor = Color.DarkOrange;
-            button6.ForeColor = SystemColors.ButtonHighlight;
-            button6.Location = new Point(10, 666);
-            button6.Margin = new Padding(3, 4, 3, 4);
-            button6.Name = "button6";
-            button6.Size = new Size(145, 53);
-            button6.TabIndex = 8;
-            button6.Text = "Update";
-            button6.UseVisualStyleBackColor = false;
-            button6.Click += button6_Click;
+            button7.BackColor = Color.ForestGreen;
+            button7.ForeColor = SystemColors.ButtonHighlight;
+            button7.Location = new Point(10, 588);
+            button7.Margin = new Padding(3, 4, 3, 4);
+            button7.Name = "button7";
+            button7.Size = new Size(145, 53);
+            button7.TabIndex = 9;
+            button7.Text = "Get Summary";
+            button7.UseVisualStyleBackColor = false;
+            button7.Click += button7_Click;
             // 
             // Form2
             // 
@@ -217,5 +232,6 @@
         private PictureBox pictureBox1;
         private Button button5;
         private Button button6;
+        private Button button7;
     }
 }

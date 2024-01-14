@@ -81,63 +81,120 @@ namespace RSS.Helpers
                 if (Directory.GetDirectories(filePath).Length > 0)
                 {
                     var fileso = Directory.GetDirectories(filePath);
+
                     foreach (var dir in fileso)
                     {
-                        var files = Directory.GetFiles(filePath);
-
-                        foreach (var file in files)
+                        if (Directory.Exists(dir))
                         {
-                            FileInfo info = new FileInfo(file);
-                            if (info.Length < 26214400)
+                            try
                             {
-                                try
+                                var files = Directory.GetFiles(dir);
+                                foreach (var file in files)
                                 {
-                                    //string scanWithApi = await UploadFileAsync(file);
-                                    //if(scanWithApi != "")
-                                    //    results.Add(scanWithApi);
-                                    /*string scanWithCMD = await ScanWithCMDProcess(file);
-                                    if (scanWithCMD != "")
+                                    try
                                     {
-                                        scanResults.Add(new ScanResult()
+                                        FileAttributes attributes = File.GetAttributes(file);
+                                        await Task.Delay(250);
+                                        if ((attributes & FileAttributes.Temporary) != FileAttributes.Temporary
+                                             && (attributes & FileAttributes.Hidden) != FileAttributes.Hidden
+                                             && (attributes & FileAttributes.System) != FileAttributes.System)
                                         {
-                                            FileName= new FileInfo(file).Name,
-                                            FilePath = file,
-                                            VirusName = scanWithCMD
-
-                                        });
-                                        results.Add(scanWithCMD);
-                                    }*/
-                                    FileAttributes attributes = File.GetAttributes(file);
-                                    //await Task.Delay(250);
-                                    if ((attributes & FileAttributes.Temporary) != FileAttributes.Temporary
-                                         && (attributes & FileAttributes.Hidden) != FileAttributes.Hidden
-                                         && (attributes & FileAttributes.System) != FileAttributes.System
-                                         && (attributes & FileAttributes.Archive) != FileAttributes.Archive)
-                                    {
-                                        //await Task.Delay(2500);
-                                        var scanwithServedr = await ScanWithCalmAvServer(file);
-                                        if (scanwithServedr.Result != ClamScanResults.Clean)
-                                        {
-                                            scanResults.Add(new ScanResult()
+                                            FileInfo info = new FileInfo(file);
+                                            if (info.Length < 26214400)
                                             {
-                                                FileName = info.Name,
-                                                FilePath = file,
-                                                VirusName = scanwithServedr.RawResult
+                                                try
+                                                {
+                                                    var scanwithServedr = await ScanWithCalmAvServer(file);
+                                                    if (scanwithServedr.Result != ClamScanResults.Clean)
+                                                    {
+                                                        scanResults.Add(new ScanResult()
+                                                        {
+                                                            FileName = info.Name,
+                                                            FilePath = file,
+                                                            VirusName = scanwithServedr.RawResult
 
-                                            });
-                                            //results.Add(scanwithServedr);
+                                                        });
+                                                    }
+                                                }
+                                                catch (ClamAvException ex)
+                                                {
+                                                    Console.WriteLine($"Error scanning file: {ex.Message}");
+                                                }
+                                            }
                                         }
 
                                     }
+                                    catch (Exception ex)
+                                    {
+                                        continue;
+                                    }
 
                                 }
-                                catch (ClamAvException ex)
-                                {
-                                    Console.WriteLine($"Error scanning file: {ex.Message}");
-                                }
+
                             }
+                            catch(Exception ex)
+                            {
+                                continue;
+                            }
+                            
+
+                            
                         }
 
+
+                    }
+                    var files1 = Directory.GetFiles(filePath);
+                    foreach (var file in files1)
+                    {
+                        FileInfo info = new FileInfo(file);
+                        if (info.Length < 26214400)
+                        {
+                            try
+                            {
+                                //string scanWithApi = await UploadFileAsync(file);
+                                //if(scanWithApi != "")
+                                //    results.Add(scanWithApi);
+                                /*string scanWithCMD = await ScanWithCMDProcess(file);
+                                if (scanWithCMD != "")
+                                {
+                                    scanResults.Add(new ScanResult()
+                                    {
+                                        FileName= new FileInfo(file).Name,
+                                        FilePath = file,
+                                        VirusName = scanWithCMD
+
+                                    });
+                                    results.Add(scanWithCMD);
+                                }*/
+                                FileAttributes attributes = File.GetAttributes(file);
+                                await Task.Delay(650);
+                                if ((attributes & FileAttributes.Temporary) != FileAttributes.Temporary
+                                    && (attributes & FileAttributes.Hidden) != FileAttributes.Hidden
+                                    && (attributes & FileAttributes.System) != FileAttributes.System
+                                    && (attributes & FileAttributes.Archive) != FileAttributes.Temporary)
+                                {
+
+                                    var scanwithServedr = await ScanWithCalmAvServer(file);
+                                    if (scanwithServedr.Result != ClamScanResults.Clean)
+                                    {
+                                        scanResults.Add(new ScanResult()
+                                        {
+                                            FileName = info.Name,
+                                            FilePath = file,
+                                            VirusName = scanwithServedr.RawResult
+
+                                        });
+                                        //results.Add(scanwithServedr);
+                                    }
+
+                                }
+
+                            }
+                            catch (ClamAvException ex)
+                            {
+                                Console.WriteLine($"Error scanning file: {ex.Message}");
+                            }
+                        }
                     }
                 }
                 else
@@ -167,7 +224,7 @@ namespace RSS.Helpers
                                     results.Add(scanWithCMD);
                                 }*/
                                 FileAttributes attributes = File.GetAttributes(file);
-                                await Task.Delay(2500);
+                                await Task.Delay(650);
                                 if ((attributes & FileAttributes.Temporary) != FileAttributes.Temporary
                                     && (attributes & FileAttributes.Hidden) != FileAttributes.Hidden
                                     && (attributes & FileAttributes.System) != FileAttributes.System
@@ -202,7 +259,7 @@ namespace RSS.Helpers
             }
             catch (Exception ex)
             {
-                return scanResults;
+                return null;
                 //MessageBox.Show($"Error running ClamAV: {ex.Message}");
             }
         }

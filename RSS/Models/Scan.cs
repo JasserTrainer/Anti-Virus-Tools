@@ -19,5 +19,9 @@ public partial class Scan
 
     public string? UsedCommand { get; set; }
 
+    public int? ScannedFilesCount { get; set; }
+
+    public int? VirusedFilesCount { get; set; }
+
     public virtual ScanType? ScanType { get; set; }
 }

@@ -20,31 +20,72 @@ namespace RSS
 {
     public partial class Form2 : Form
     {
+        private RssContext rssContext;
         public Form2()
         {
+            rssContext = new RssContext();
             InitializeComponent();
         }
-
+        private int GetFilesCounted(string filePath)
+        {
+            int count = 0;
+            var fileso = Directory.GetDirectories(filePath);
+            try
+            {
+                foreach (var dir in fileso)
+                {
+                    try
+                    {
+                        count += Directory.GetFiles(dir).Length;
+                    }
+                    catch (Exception ex)
+                    {
+                        continue;
+                    }
+                }
+                try
+                {
+                    count += Directory.GetFiles(filePath).Length;
+                }
+                catch (Exception ex)
+                {
+                    return count;
+                }
+                return count;
+            }
+            catch (Exception ex)
+            {
+                return count;
+            }
+        }
         private async void button1_Click(object sender, EventArgs e)
         {
+            string selectedDrive;
             using (var directorySelectionDialog = new CustomDirectorySelectionDialog())
             {
                 if (directorySelectionDialog.ShowDialog() == DialogResult.OK)
                 {
-                    string selectedDrive = directorySelectionDialog.SelectedPath;
+                    Scan scan = new Scan();
+                    selectedDrive = directorySelectionDialog.SelectedPath;
                     List<ScanResult> scanResults = new List<ScanResult>();
+                    scan.ScannedFilesCount = GetFilesCounted(selectedDrive);
                     using (var progressDialog = new ProgressDialog())
                     {
-                        progressDialog.Show("Scanning in progress...");
+                        scan.StartDatetime = DateTime.Now;
+                        scan.ScanTypeId = 1;
+                        progressDialog.Show("Quick Scanning in progress...");
                         await Task.Run(async () =>
                         {
-                            FileSystemWatcher watcher = new FileSystemWatcher(selectedDrive);
+                            //FileSystemWatcher watcher = new FileSystemWatcher(selectedDrive);
                             scanResults.AddRange(await SpecificFileScanner.RunClamScanAsync(selectedDrive));
                             //await SpecificFileScanner.RunClamScanAsync(selectedDrive);
-                            await Task.Delay(4500);
+                            await Task.Delay(3500);
                         });
+                        scan.EndDatetime = DateTime.Now;
+                        scan.VirusedFilesCount = scanResults.Count;
                         if (scanResults.Count == 0)
                         {
+                            scan.Result = "Clean Driver";
                             MessageBox.Show($"The Selected Drive is Clean");
                         }
                         else
@@ -54,31 +95,16 @@ namespace RSS
                             {
                                 resultForm.ShowDialog();
                             }
+                            scan.Result = $"The Selected Drive {selectedDrive} is not Clean";
                             //MessageBox.Show($"The Selected Drive is not Clean\n\n${JsonSerializer.Serialize(results)}");
                         }
 
                     }
+                    
+                    rssContext.Add(scan);
+                    await rssContext.SaveChangesAsync();
                 }
             }
-            //string selectedDirectory = ShowDirectorySelectionDialog();
-            //if (selectedDirectory != null)
-            //{
-
-            //    using (var progressDialog = new ProgressDialog())
-            //    {
-            //        progressDialog.Show("Scanning in progress...");
-
-            //        // Run the scanning task asynchronously
-            //        await Task.Run(async () =>
-            //        {
-            //            FileSystemWatcher watcher = new FileSystemWatcher(selectedDirectory);
-            //            await SpecificFileScanner.RunClamScanAsync(selectedDirectory);
-            //            await Task.Delay(2500);
-            //        });
-
-            //        progressDialog.Close();
-            //    }
-            //}
         }
         static string ShowDirectorySelectionDialog()
         {
@@ -130,6 +156,9 @@ namespace RSS
 
         private async void button2_Click(object sender, EventArgs e)
         {
+            Scan scan = new Scan();
+            scan.StartDatetime = DateTime.Now;
+            scan.ScanTypeId = 3;
             //Device Scan 
             //MessageBox.Show("This Feature Will enabled soon.", "Device Scan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             List<string> specialDirectories = new List<string>{
@@ -148,22 +177,23 @@ namespace RSS
             }
             List<ScanResult> scanResults = new List<ScanResult>();
             var progressDialog = new ProgressDialog();
+            progressDialog.Show("Device Scanning in progress...");
             foreach (string directoryToMonitor in specialDirectories)
             {
-                //var files = Directory.GetFiles(directoryToMonitor);
-
-                progressDialog.Show("Device Scanning in progress...");
-
-                // Run the scanning task asynchronously
+                scan.ScannedFilesCount = GetFilesCounted(directoryToMonitor);
                 await Task.Run(async () =>
                 {
                     FileSystemWatcher watcher = new FileSystemWatcher(directoryToMonitor);
                     scanResults.AddRange(await SpecificFileScanner.RunClamScanAsync(directoryToMonitor));
-                    //await Task.Delay(12000);
+                    await Task.Delay(1250);
                 });
             }
+            scan.EndDatetime = DateTime.Now;
+            scan.VirusedFilesCount = scanResults.Count;
             if (scanResults.Count == 0)
             {
+                progressDialog.Close();
+                scan.Result = "The Selected Drive is Clean";
                 MessageBox.Show($"The Selected Drive is Clean");
             }
             else
@@ -173,8 +203,12 @@ namespace RSS
                 {
                     resultForm.ShowDialog();
                 }
+                scan.Result = "Scan Not Clean";
                 //MessageBox.Show($"The Selected Drive is not Clean\n\n${JsonSerializer.Serialize(results)}");
             }
+            rssContext.Add(scan);
+            rssContext.SaveChanges();
+
         }
 
         private void pictureBox2_Click(object sender, EventArgs e)
@@ -189,6 +223,9 @@ namespace RSS
         private async void button5_Click(object sender, EventArgs e)
         {
             //custom scan 
+            Scan scan3 = new Scan();
+            scan3.StartDatetime = DateTime.Now;
+            scan3.ScanTypeId = 2;
             string selectedDirectory = ShowDirectorySelectionDialog();
 
             if (selectedDirectory != null)
@@ -201,7 +238,7 @@ namespace RSS
                     // Run the scanning task asynchronously
                     await Task.Run(async () =>
                     {
-                        await Task.Delay(25000);
+                        await Task.Delay(32514);
                         if (selectedFile != null)
                         {
                             List<string> results = new List<string>();
@@ -214,10 +251,23 @@ namespace RSS
                                     //    results.Add(scanWithCMD);
                                     var scanwithServedr = await SpecificFileScanner.ScanWithCalmAvServer(selectedFile);
                                     //var scanwithServedr = await ScanWithCalmAvServer(file);
+                                    scan3.EndDatetime = DateTime.Now;
+                                    scan3.ScannedFilesCount = 1;
                                     if (scanwithServedr.Result != ClamScanResults.Clean)
                                     {
+                                        scan3.VirusedFilesCount= 1;
+                                        scan3.Result = "Not Clean";
                                         ShowActionDialog(scanwithServedr);
                                     }
+                                    else
+                                    {
+                                        scan3.VirusedFilesCount = 0;
+                                        scan3.Result = "The Selected Drive is Clean";
+                                       MessageBox.Show($"The Selected Drive is Clean");
+                                    }
+                                    
+                                    rssContext.Add(scan3);
+                                    await rssContext.SaveChangesAsync();
                                 }
                                 catch (ClamAvException ex)
                                 {
@@ -225,6 +275,10 @@ namespace RSS
                                 }
 
                             }
+                        }
+                        else
+                        {
+                            MessageBox.Show($"The Selected Drive is Clean");
                         }
                     });
 
@@ -290,18 +344,19 @@ namespace RSS
         {
             // Get the local ClamAV version (replace this with your actual method to get local version)
             string localVersion = GetLocalClamAVVersion();
-
+            string version = localVersion.Substring(0, localVersion.IndexOf("/"));
             // Get the latest ClamAV version from the internet (replace this with your actual logic)
             string onlineVersion = GetOnlineClamAVVersion();
+            version=version.Replace(" ", "-");
 
             // Compare versions
-            if (localVersion == onlineVersion)
+            if (version.Equals(onlineVersion,StringComparison.OrdinalIgnoreCase))
             {
                 MessageBox.Show("Local ClamAV is up-to-date.", "Version Check", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
             else
             {
-                ShowActionVersionDialog($"Local ClamAV version ({localVersion}) is outdated. Latest version is {onlineVersion}.");
+                ShowActionVersionDialog($"Local ClamAV version ({version}) is outdated. Latest version is {onlineVersion}.");
                 //MessageBox.Show($"Local ClamAV version ({localVersion}) is outdated. Latest version is {onlineVersion}.", "Version Check", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
@@ -337,35 +392,47 @@ namespace RSS
                 MessageBox.Show($"Error opening web browser: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
             }
         }
-        private string GetLocalClamAVVersion()
+        static string GetLocalClamAVVersion()
         {
             try
             {
-                // Replace this with the actual path to your ClamAV configuration file
-                string configFile = @"C:\Program Files\ClamAV\clamd.conf";
+                string clamscanPath = @"C:\Program Files\ClamAV\clamscan.exe";
 
-                // Read the content of the configuration file
-                string configContent = File.ReadAllText(configFile);
-
-                // Extract version information from the content (replace with the actual logic)
-                // For example, if the version is specified as 'Version: x.y.z', you might use regex
-                string versionPattern = @"Version:\s+(\d+\.\d+\.\d+)";
-                Match match = Regex.Match(configContent, versionPattern);
-
-                if (match.Success)
+                // Create a process start info
+                ProcessStartInfo psi = new ProcessStartInfo
                 {
-                    return match.Groups[1].Value;
-                }
-                else
+                    FileName = clamscanPath,
+                    RedirectStandardOutput = true,
+                    RedirectStandardError = true,
+                    UseShellExecute = false,
+                    CreateNoWindow = true,
+                    Arguments = "--version"
+                };
+
+                // Create a process to run the clamscan command
+                using (Process process = new Process { StartInfo = psi })
                 {
-                    return "N/A";  // Unable to extract version
+                    process.Start();
+
+                    // Capture the output
+                    string output = process.StandardOutput.ReadToEnd();
+                    string error = process.StandardError.ReadToEnd();
+
+                    process.WaitForExit();
+
+                    if (string.IsNullOrEmpty(error))
+                    {
+                        return output.Trim();
+                    }
+                    else
+                    {
+                        return "Error: " + error.Trim();
+                    }
                 }
             }
             catch (Exception ex)
             {
-                // Handle exceptions (e.g., file read error)
-                MessageBox.Show($"Error getting local ClamAV version: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
-                return "N/A";
+                return "Exception: " + ex.Message;
             }
         }
 
@@ -395,6 +462,12 @@ namespace RSS
                 MessageBox.Show($"Error fetching online ClamAV version: {ex.Message}", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
                 return "N/A";
             }
+        }
+
+        private void button7_Click(object sender, EventArgs e)
+        {
+            SummaryForm summaryForm = new SummaryForm();
+            summaryForm.Show();
         }
     }
 }
