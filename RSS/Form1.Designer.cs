@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form1));
             panel1 = new Panel();
             button1 = new Button();
             textBox2 = new TextBox();
@@ -117,9 +118,10 @@
             BackColor = SystemColors.ButtonHighlight;
             ClientSize = new Size(829, 547);
             Controls.Add(panel1);
+            Icon = (Icon)resources.GetObject("$this.Icon");
             Margin = new Padding(3, 2, 3, 2);
             Name = "Form1";
-            Text = "Form1";
+            Text = "RSS LOGIN";
             Load += Form1_Load;
             panel1.ResumeLayout(false);
             panel1.PerformLayout();

@@ -11,7 +11,7 @@ namespace RSS.DatabaseHelper
 {
     public static class DbHelper
     {
-        public static string connectionString = "Server=JASSER\\SQLEXPRESS;Database=RSS;Trusted_Connection=True;MultipleActiveResultSets=true;Encrypt=false;TrustServerCertificate=true";
+        private const string date = "Server=JASSER\\SQLEXPRESS;Database=RSS;Trusted_Connection=True;MultipleActiveResultSets=true;Encrypt=false;TrustServerCertificate=true";
         public enum NonQueryCommandType
         {
             Insert = 0,

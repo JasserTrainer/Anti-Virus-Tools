@@ -23,13 +23,13 @@ namespace RSS
             richTextBox1.Multiline = true;
             richTextBox1.ScrollBars = RichTextBoxScrollBars.Both;
             richTextBox1.ReadOnly = true;
-            richTextBox1.Font = new Font("Segoe UI", 10);
+            richTextBox1.Font = new Font ("Segoe UI", 10) ;
             // Set initial text with alignment and line spacing
-            richTextBox1.AppendText("Welcome to CalmAv, your trusted antivirus solution!\n\n");
-            richTextBox1.SelectionAlignment = HorizontalAlignment.Center;
-            richTextBox1.AppendText("Stay secure, stay calm.\n\n");
+            richTextBox1.AppendText("Welcome to RSS Antivirus your first option to protect your computer!\n\n");
             richTextBox1.SelectionAlignment = HorizontalAlignment.Left;
-            richTextBox1.AppendText("Explore the features and experience peace of mind.");
+            richTextBox1.SelectionAlignment = HorizontalAlignment.Left;
+            richTextBox1.AppendText("Explore the features and experience peace of mind.\n\n");
+            richTextBox1.AppendText("Made with dedication and passion by cyber security students in al balqaa applied univesity.");
 
             // Create a Close button
             button1 = new Button();

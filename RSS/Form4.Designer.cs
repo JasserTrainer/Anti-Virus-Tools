@@ -28,6 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(Form4));
             openFileDialog1 = new OpenFileDialog();
             SuspendLayout();
             // 
@@ -37,11 +38,13 @@
             // 
             // Form4
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1024, 578);
+            ClientSize = new Size(896, 434);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 2, 3, 2);
             Name = "Form4";
-            Text = "Form4";
+            Text = "ABOUT US";
             Load += Form4_Load;
             ResumeLayout(false);
         }

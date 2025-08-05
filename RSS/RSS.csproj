@@ -11,7 +11,7 @@
   <ItemGroup>
     <PackageReference Include="ClamAV.Net" Version="0.1.150" />
     <PackageReference Include="ClamNet.Client" Version="0.1.10" />
-    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.2" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="5.1.5" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="7.0.13" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="7.0.13">
       <PrivateAssets>all</PrivateAssets>

@@ -1,6 +1,6 @@
 ﻿namespace RSS
 {
-    partial class Form5
+    partial class sumarry
     {
         /// <summary>
         /// Required designer variable.
@@ -28,15 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(sumarry));
             SuspendLayout();
             // 
-            // Form5
+            // sumarry
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
-            Name = "Form5";
-            Text = "Form5";
+            ClientSize = new Size(700, 338);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 2, 3, 2);
+            Name = "sumarry";
+            Text = "SCAN RESULT";
             Load += Form5_Load;
             ResumeLayout(false);
         }

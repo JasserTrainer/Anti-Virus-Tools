@@ -91,7 +91,7 @@ namespace RSS
                         else
                         {
                             progressDialog.Close();
-                            using (var resultForm = new Form5(scanResults))
+                            using (var resultForm = new sumarry(scanResults))
                             {
                                 resultForm.ShowDialog();
                             }
@@ -199,7 +199,7 @@ namespace RSS
             else
             {
                 progressDialog.Close();
-                using (var resultForm = new Form5(scanResults))
+                using (var resultForm = new sumarry(scanResults))
                 {
                     resultForm.ShowDialog();
                 }

@@ -29,16 +29,19 @@ namespace RSS
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(SummaryForm));
             SuspendLayout();
             // 
             // SummaryForm
             // 
-            AutoScaleDimensions = new SizeF(10F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(560, 338);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(2, 2, 2, 2);
             Name = "SummaryForm";
-            Text = "SummaryForm";
-            Load += this.SummaryForm_Load;
+            Text = "SUMMARY";
+            Load += SummaryForm_Load;
             ResumeLayout(false);
         }
 

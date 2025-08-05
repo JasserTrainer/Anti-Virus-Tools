@@ -28,15 +28,18 @@
         /// </summary>
         private void InitializeComponent()
         {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CustomDirectorySelectionDialog));
             SuspendLayout();
             // 
             // CustomDirectorySelectionDialog
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 338);
+            Icon = (Icon)resources.GetObject("$this.Icon");
+            Margin = new Padding(3, 2, 3, 2);
             Name = "CustomDirectorySelectionDialog";
-            Text = "CustomDirectorySelectionDialog";
+            Text = "QUICK SCAN";
             Load += CustomDirectorySelectionDialog_Load;
             ResumeLayout(false);
         }

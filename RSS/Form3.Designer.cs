@@ -34,9 +34,10 @@
             // 
             // button1
             // 
-            button1.Location = new Point(335, 246);
+            button1.Location = new Point(293, 184);
+            button1.Margin = new Padding(3, 2, 3, 2);
             button1.Name = "button1";
-            button1.Size = new Size(94, 29);
+            button1.Size = new Size(82, 22);
             button1.TabIndex = 0;
             button1.Text = "button1";
             button1.UseVisualStyleBackColor = true;
@@ -44,20 +45,22 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(190, 167);
+            textBox1.Location = new Point(166, 125);
+            textBox1.Margin = new Padding(3, 2, 3, 2);
             textBox1.Name = "textBox1";
-            textBox1.Size = new Size(392, 27);
+            textBox1.Size = new Size(344, 23);
             textBox1.TabIndex = 1;
             // 
             // Form3
             // 
-            AutoScaleDimensions = new SizeF(8F, 20F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(700, 338);
             Controls.Add(textBox1);
             Controls.Add(button1);
+            Margin = new Padding(3, 2, 3, 2);
             Name = "Form3";
-            Text = "Form3";
+            Text = "about us";
             Load += Form3_Load;
             ResumeLayout(false);
             PerformLayout();

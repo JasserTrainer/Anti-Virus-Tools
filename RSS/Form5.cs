@@ -12,13 +12,13 @@ using System.Windows.Forms;
 
 namespace RSS
 {
-    public partial class Form5 : Form
+    public partial class sumarry : Form
     {
         private List<ScanResult> scanResults;
         private ListView listViewResults;
         private DataGridView dataGridViewResults;
         private Label summaryLabel;
-        public Form5(List<ScanResult> results)
+        public sumarry(List<ScanResult> results)
         {
             InitializeComponent();
             scanResults = results;
